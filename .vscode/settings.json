@@ -1,0 +1,23 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "Petshop",
+            "database": "${workspaceFolder:sctech}/mess/petshop.sqlite"
+        },
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "zepequeno_bruto",
+            "database": "${workspaceFolder:sctech}/mess/zepequeno_bruto.sqlite"
+        },
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "zepequeno_dw",
+            "database": "${workspaceFolder:sctech}/mess/zepequeno_dw.sqlite"
+        }
+    ],
+    "sqltools.useNodeRuntime": true
+}
