@@ -261,7 +261,7 @@ for regional, grupo in com_venda.groupby("regional"):
 # Resposta: o que mudou na conclusão? O que isso ensina sobre dado faltante?
 # Resposta: sem os zeros a correlação vai a 0,74: meta maior, realizado maior.
 # Uma linha de filtro mudou a conclusão. Antes de calcular, olhe o gráfico.
-'''
+
 # 3c) Dispersão de valor_venda (x) e comissao (y), com hue="canal".
 #    Calcule a correlação total e a de cada canal, e o % médio da comissão
 #    (comissao / valor_venda) em cada canal.
@@ -283,7 +283,6 @@ for canal, grupo in df.groupby("canal"):
 # Resposta: o que são as duas "retas"? Uma correlação de 0,32 quer dizer que a
 #           comissão é "quase aleatória"?
 
-'''
 # #####################################################################
 # AULA 2 — CORRELAÇÃO, HEATMAPS E CUSTOMIZAÇÃO
 # #####################################################################
@@ -293,10 +292,19 @@ for canal, grupo in df.groupby("canal"):
 # Pergunta: quais variáveis andam juntas?
 # =====================================================================
 
-# a) Rode a linha abaixo e veja o erro. Depois corrija com numeric_only=True e
+# 4a) Rode a linha abaixo e veja o erro. Depois corrija com numeric_only=True e
 #    faça o heatmap com annot=True, fmt=".2f" e cmap="viridis".
-# df.corr()   # <- tire o # para ver o erro
-# Seu código aqui
+# df.corr() 
+try:
+    df.corr()
+except ValueError as erro:
+    print("df.corr() dá erro:", erro)  # could not convert string to float: 'Setembro'
+corr_tudo = df.corr(numeric_only=True)
+plt.figure(figsize=(8, 6))
+sns.heatmap(corr_tudo, annot=True, fmt=".2f", cmap="viridis")
+plt.title("Correlação de todas as colunas numéricas (viridis)")
+mostrar_grafico("ex4a_heatmap_tudo.png")
+print(corr_tudo)
 
 # Resposta: por que o .corr() deu erro?
 # Resposta: o heatmap mostra tempo_id x ano = 1,00 e venda_sk x ano = -0,43.
@@ -305,35 +313,65 @@ for canal, grupo in df.groupby("canal"):
 #    Agora faça o heatmap só com valor_venda, comissao e margem_estimada,
 #    usando cmap="coolwarm", center=0, vmin=-1, vmax=1.
 #    Confira: valor x margem 0,87 | valor x comissão 0,32 | comissão x margem -0,16
-# Seu código aqui
+colunas = ["valor_venda", "comissao", "margem_estimada"]
+corr_vendas = df[colunas].corr()
+plt.figure(figsize=(6, 5))
+sns.heatmap(corr_vendas, annot=True, fmt=".2f", cmap="coolwarm", center=0, vmin=-1, vmax=1)
+plt.title("Correlação — vendas (coolwarm, center=0)")
+mostrar_grafico("ex4a_heatmap_vendas.png")
 
 # Resposta: em qual das duas paletas dá para ver que -0,16 é negativo?
 
-# b) Metas: faça dois heatmaps lado a lado com meta, realizado e
+# 4b) Metas: faça dois heatmaps lado a lado com meta, realizado e
 #    atingimento_pct: um com todas as linhas e outro só com os meses com venda.
 #    Dica: fig, axes = plt.subplots(1, 2, figsize=(13, 5)) e ax=axes[0] / ax=axes[1]
 #          com_venda = metas[metas["realizado"] > 0]
 #    Confira: meta x realizado 0,02 com zeros e 0,74 sem | 138 linhas sem zeros
-# Seu código aqui
+com_venda = metas[metas["realizado"] > 0]
+colunas_metas = ["meta", "realizado", "atingimento_pct"]
+corr_com_zeros = metas[colunas_metas].corr()
+corr_sem_zeros = com_venda[colunas_metas].corr()
+print(corr_com_zeros)
+print(corr_sem_zeros)
+fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+sns.heatmap(corr_com_zeros, annot=True, fmt=".2f", cmap="coolwarm", center=0, vmin=-1, vmax=1, ax=axes[0])
+axes[0].set_title("Com os 39 zeros (177 linhas)")
+sns.heatmap(corr_sem_zeros, annot=True, fmt=".2f", cmap="coolwarm", center=0, vmin=-1, vmax=1, ax=axes[1])
+axes[1].set_title("Sem os zeros (138 linhas)")
+mostrar_grafico("ex4b_heatmap_metas.png")
 
 # Resposta: os 39 zeros são vendas reais? O que acontece com a matriz se você
 #           não tratar o dado faltante antes de calcular?
 
-# c) O heatmap só usa colunas numéricas. Crie a coluna ecommerce (1 ou 0) e
+# 4c) O heatmap só usa colunas numéricas. Crie a coluna ecommerce (1 ou 0) e
 #    refaça o heatmap com valor_venda, comissao, margem_estimada e ecommerce.
 #    Calcule também a margem média por canal.
 #    Dica: df["ecommerce"] = (df["canal"] == "E-commerce").astype(int)
 #    Confira: ecommerce x comissão 0,90 | ecommerce x margem -0,50
 #             margem média: E-commerce 667,79 | Loja Física 866,60
-# Seu código aqui
+df["ecommerce"] = (df["canal"] == "E-commerce").astype(int)
+corr_canal = df[["valor_venda", "comissao", "margem_estimada", "ecommerce"]].corr()
+print(corr_canal["ecommerce"])
+print(df.groupby("canal")["margem_estimada"].mean())
+plt.figure(figsize=(6, 5))
+sns.heatmap(corr_canal, annot=True, fmt=".2f", cmap="coolwarm", center=0, vmin=-1, vmax=1)
+plt.title("Correlação com o canal como número (1 = E-commerce)")
+mostrar_grafico("ex4c_heatmap_canal.png")
+
 
 # Resposta: qual variável mais explica a comissão e a margem? Por que ela não
 #           apareceu no heatmap do item a?
 
-# d) Faça o heatmap de valor_venda, comissao e margem_estimada separado por
+# 4d) Faça o heatmap de valor_venda, comissao e margem_estimada separado por
 #    canal (dois heatmaps lado a lado).
 #    Confira: valor x comissão 1,00 nos dois canais
-# Seu código aqui
+colunas = ["valor_venda", "comissao", "margem_estimada"]
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+for eixo, canal in zip(axes, ["E-commerce", "Loja Física"]):
+    corr_um_canal = df[df["canal"] == canal][colunas].corr()
+    sns.heatmap(corr_um_canal, annot=True, fmt=".2f", cmap="coolwarm", center=0, vmin=-1, vmax=1, ax=eixo)
+    eixo.set_title(canal)
+mostrar_grafico("ex4d_heatmap_por_canal.png")
 
 # Resposta: compare com o 0,32 do item a. O que o heatmap do total esconde?
 
@@ -342,7 +380,8 @@ for canal, grupo in df.groupby("canal"):
 # Pergunta: dá para ver 5 anos de vendas numa figura só?
 # =====================================================================
 
-# a) Faturamento por ano (linhas) e mês (colunas), em R$ mil (exemplo resolvido).
+# 5a) Faturamento por ano (linhas) e mês (colunas), em R$ mil (exemplo resolvido).
+
 tabela = df.pivot_table(index="ano", columns="mes", values="valor_venda", aggfunc="sum") / 1000
 print(tabela)
 plt.figure(figsize=(12, 4))
@@ -353,30 +392,50 @@ plt.xlabel("Mês")
 plt.ylabel("Ano")
 plt.tight_layout()
 plt.show()
+
 #    Confira: 12 células vazias | maior célula 55,5 (jun/2023)
 # Resposta: o que são as células em branco? E os dois valores quase brancos
 #           (1,5 e 2,3) no meio delas? Já vimos isso na AED?
 
-# b) Faça o mesmo heatmap com a QUANTIDADE de vendas.
+# 5b) Faça o mesmo heatmap com a QUANTIDADE de vendas.
 #    Dica: contagem = pd.crosstab(df["ano"], df["mes"])
 #          sns.heatmap(..., annot=True, fmt="d", cmap="Blues")
-# Seu código aqui
+contagem = pd.crosstab(df["ano"], df["mes"])
+plt.figure(figsize=(12, 4))
+sns.heatmap(contagem, annot=True, fmt="d", cmap="Blues", linewidths=0.5,
+            cbar_kws={"label": "Quantidade de vendas"})
+plt.title("Quantidade de vendas por ano e mês")
+plt.xlabel("Mês")
+plt.ylabel("Ano")
+mostrar_grafico("ex5b_heatmap_contagem.png")
+
 
 # Resposta: no crosstab os buracos viram 0; no pivot_table viram vazio.
 #           "Zero" e "vazio" querem dizer a mesma coisa?
 
-# c) Atingimento médio da meta por regional (linhas) e ano (colunas), só com
+# 5c) Atingimento médio da meta por regional (linhas) e ano (colunas), só com
 #    os meses com venda. Use uma paleta divergente centrada em 100.
 #    Dica: atingimento = com_venda.pivot_table(index="regional", columns="ano",
 #                                              values="atingimento_pct", aggfunc="mean")
 #          sns.heatmap(atingimento, annot=True, fmt=".0f", cmap="vlag", center=100)
 #          plt.yticks(rotation=0)
 #    Confira: 2025 acima de 100 nas 3 regionais (Joinville 119,5) | Joinville 2026 85,6
-# Seu código aqui
+com_venda = metas[metas["realizado"] > 0]
+atingimento = com_venda.pivot_table(index="regional", columns="ano",
+                                    values="atingimento_pct", aggfunc="mean")
+print(atingimento)
+plt.figure(figsize=(9, 3.5))
+sns.heatmap(atingimento, annot=True, fmt=".0f", cmap="vlag", center=100, linewidths=0.5,
+            cbar_kws={"label": "% da meta"})
+plt.title("Atingimento médio da meta (%) — vermelho acima de 100 %, azul abaixo")
+plt.xlabel("Ano")
+plt.ylabel("")
+plt.yticks(rotation=0)
+mostrar_grafico("ex5c_heatmap_atingimento.png")
 
 # Resposta: por que nos itens a e b a paleta é sequencial e aqui é divergente?
 # Resposta: 2025 ficou todo vermelho. Foi um ano excelente? (lembre da AED)
-
+'''
 # =====================================================================
 # EXERCÍCIO 6 — Customização: estilo, paleta, contexto e anotações
 # Pergunta: o gráfico conta a história sozinho?
@@ -384,32 +443,47 @@ plt.show()
 
 fat_ano = df.groupby("ano")["valor_venda"].sum().reset_index()
 fat_ano["faturamento_mil"] = fat_ano["valor_venda"] / 1000
-
-# a) Barplot de faturamento_mil por ano (tabela fat_ano), com o tema
+'''
+# 6a) Barplot de faturamento_mil por ano (tabela fat_ano), com o tema
 #    whitegrid, a paleta "flare", título e rótulos nos eixos.
 #    Rode primeiro com palette="flare" sem hue e leia o aviso que aparece.
 #    Depois corrija com hue="ano" e legend=False.
 #    Confira: 2024 é o maior ano (405,46 mil)
-# Seu código aqui
+sns.set_theme(style="whitegrid")
+plt.figure(figsize=(7, 4))
+sns.barplot(data=fat_ano, x="ano", y="faturamento_mil", hue="ano", palette="flare", legend=False)
+plt.title("Faturamento por ano")
+plt.xlabel("Ano")
+plt.ylabel("Faturamento (R$ mil)")
+mostrar_grafico("ex6a_tema_paleta.png")
+print(fat_ano)
 
 # Resposta: o que o aviso pede?
 
-# b) Repita o gráfico do item a para cada contexto e compare.
+# 6b) Repita o gráfico do item a para cada contexto e compare.
 #    Dica: for contexto in ["paper", "notebook", "talk", "poster"]:
 #              sns.set_context(contexto) ...
 #    No fim, volte ao padrão: sns.set_context("notebook")
-# Seu código aqui
+for contexto in ["paper", "notebook", "talk", "poster"]:
+    sns.set_context(contexto)
+    plt.figure(figsize=(7, 4))
+    sns.barplot(data=fat_ano, x="ano", y="faturamento_mil", hue="ano", palette="flare", legend=False)
+    plt.title(f"Contexto: {contexto}")
+    mostrar_grafico(f"ex6b_contexto_{contexto}.png")
+sns.set_context("notebook")
 
 # Resposta: o que muda de um contexto para o outro? Qual usar no projetor?
 
-# c) "Antes e depois". Faturamento por mês nos anos completos (2022, 2024 e
+# 6c) "Antes e depois". Faturamento por mês nos anos completos (2022, 2024 e
 #    2025). O ANTES já está pronto:
+
 anos_completos = df[df["ano"].isin([2022, 2024, 2025])]
 por_mes = anos_completos.groupby("mes")["valor_venda"].sum()
 plt.figure(figsize=(9, 4))
 sns.barplot(x=por_mes.index, y=por_mes.values)
 plt.tight_layout()
 plt.show()
+
 #    Faça o DEPOIS, um gráfico que conte a história sozinho:
 #      - título com a CONCLUSÃO (não só o assunto)
 #      - eixo y em R$ mil, com a unidade no rótulo
@@ -424,43 +498,81 @@ plt.show()
 #      sns.barplot(data=dados, x="mes", y="faturamento_mil", hue="mes", palette=cores, legend=False)
 #      plt.annotate("texto", xy=(9, 104.8), xytext=(5.6, 108), arrowprops={"arrowstyle": "->"})
 #    Confira: outubro 104.822,00 | média mensal 80.642,88 | março 59.998,55 (menor)
-# Seu código aqui
+anos_completos = df[df["ano"].isin([2022, 2024, 2025])]
+por_mes = anos_completos.groupby("mes")["valor_venda"].sum()
+nomes = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
+dados = pd.DataFrame({"mes": nomes, "faturamento_mil": por_mes.values / 1000})
+cores = {nome: ("#2a9d8f" if nome == "Out" else "#c8c8c8") for nome in nomes}
+media_mil = dados["faturamento_mil"].mean()
+
+plt.figure(figsize=(10, 5))
+sns.barplot(data=dados, x="mes", y="faturamento_mil", hue="mes", palette=cores, legend=False)
+plt.axhline(media_mil, color="#555555", linestyle="--", linewidth=1)
+plt.text(-0.4, media_mil + 1.5, f"média: R$ {media_mil:.1f} mil", ha="left", color="#555555")
+plt.annotate("Outubro: R$ 104,8 mil\n30 % acima da média",
+             xy=(9, 104.8), xytext=(5.6, 108),
+             arrowprops={"arrowstyle": "->", "color": "#2a9d8f"}, color="#2a9d8f")
+plt.ylim(0, 120)
+plt.title("Outubro é o melhor mês da Zé Pequeno (anos completos: 2022, 2024 e 2025)",
+          loc="left")
+plt.xlabel("")
+plt.ylabel("Faturamento (R$ mil)")
+sns.despine()
+mostrar_grafico("ex6c_depois.png")
 
 # Resposta: mostre os dois gráficos para alguém que não conhece a base. Em qual
 #           deles a pessoa entende a mensagem sem você explicar?
 
-# d) Que tipo de paleta (categórica, sequencial ou divergente) você usaria em:
+
+# 6d) Que tipo de paleta (categórica, sequencial ou divergente) você usaria em:
 # Resposta: cores para os canais E-commerce e Loja Física?
 # Resposta: heatmap de correlação (de -1 a +1)?
 # Resposta: heatmap de faturamento ano x mês?
 # Resposta: heatmap de atingimento da meta (em volta de 100 %)?
+#   canal (E-commerce, Loja Física)        -> categórica (deep, muted)
+#   matriz de correlação (-1 a +1)         -> divergente (coolwarm, vlag), center=0
+#   faturamento ano x mês (pouco a muito)  -> sequencial (flare, rocket)
+#   atingimento da meta (em volta de 100)  -> divergente, center=100
 
 # =====================================================================
 # EXERCÍCIO 7 — FacetGrid e relplot: um gráfico por grupo
 # Pergunta: o padrão é o mesmo em todos os grupos?
 # =====================================================================
 
-# a) Grade com row="produto" e col="canal", com o histograma do valor_venda
+# 7a) Grade com row="produto" e col="canal", com o histograma do valor_venda
 #    em cada painel. Personalize os títulos e os eixos.
 #    Dica: g = sns.FacetGrid(df, row="produto", col="canal")
 #          g.map(sns.histplot, "valor_venda", bins=15)
 #          g.set_titles("{row_name} | {col_name}")
 #          g.set_axis_labels("Valor da venda (R$)", "Quantidade de vendas")
 #    Confira: 174 | 186 | 176 | 180 vendas; mediana de Rolhas/Loja Física 2.223,50
-# Seu código aqui
+g = sns.FacetGrid(df, row="produto", col="canal", height=3, aspect=1.4)
+g.map(sns.histplot, "valor_venda", bins=15)
+g.set_titles("{row_name} | {col_name}")
+g.set_axis_labels("Valor da venda (R$)", "Quantidade de vendas")
+g.figure.suptitle("Distribuição do valor da venda por produto e canal", y=1.03)
+mostrar_grafico("ex7a_facet_produto_canal.png")
+print(df.groupby(["produto", "canal"])["valor_venda"].agg(["count", "median"]))
 
 # Resposta: os 4 grupos têm a mesma forma? Os grupos têm tamanhos parecidos?
 
-# b) Um gráfico de linha do faturamento por mês para cada ano.
+# 7b) Um gráfico de linha do faturamento por mês para cada ano.
 #    Use a tabela mensal, col="ano" e col_wrap=3.
-# Seu código aqui
+g = sns.FacetGrid(mensal, col="ano", col_wrap=3, height=3, aspect=1.4)
+g.map(sns.lineplot, "mes", "faturamento", marker="o")
+g.set_titles("{col_name}")
+g.set_axis_labels("Mês", "Faturamento (R$)")
+mostrar_grafico("ex7b_facet_ano.png")
 
 # Resposta: quais anos estão completos? Por que é bom todos os painéis terem
 #           a mesma escala no eixo y?
 
-# c) Com sns.relplot faça a dispersão de valor_venda x comissao, um painel por
+# 7c) Com sns.relplot faça a dispersão de valor_venda x comissao, um painel por
 #    canal (col="canal") e cor por produto (hue="produto").
-# Seu código aqui
+g = sns.relplot(data=df, x="valor_venda", y="comissao", col="canal", hue="produto", height=4)
+g.set_titles("{col_name}")
+g.set_axis_labels("Valor da venda (R$)", "Comissão (R$)")
+mostrar_grafico("ex7c_relplot_canal.png")
 
 # Resposta: o produto muda a comissão?
 
@@ -474,74 +586,131 @@ plt.show()
 # Pergunta: como mostrar várias visões numa figura só?
 # =====================================================================
 
-# a) 1 linha x 2 colunas: histograma do valor_venda à esquerda e boxplot do
+# 8a) 1 linha x 2 colunas: histograma do valor_venda à esquerda e boxplot do
 #    valor_venda por ano à direita. Um título para cada gráfico e um título geral.
 #    Dica: fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 #          sns.histplot(..., ax=axes[0]) | axes[0].set_title(...)
 #          fig.suptitle("...")
-# Seu código aqui
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+sns.histplot(data=df, x="valor_venda", bins=20, ax=axes[0])
+axes[0].set_title("Distribuição do valor da venda")
+axes[0].set_xlabel("Valor da venda (R$)")
+axes[0].set_ylabel("Quantidade de vendas")
+sns.boxplot(data=df, x="ano", y="valor_venda", ax=axes[1])
+axes[1].set_title("Valor da venda por ano")
+axes[1].set_xlabel("Ano")
+axes[1].set_ylabel("Valor da venda (R$)")
+fig.suptitle("Vendas da Zé Pequeno — visão geral")
+mostrar_grafico("ex8a_subplots.png")
+
 
 # Resposta: o que acontece se você usar plt.title("...") depois dos dois
 #           gráficos? Teste.
 # Resposta: o valor típico da venda muda muito de um ano para o outro?
 
-# b) Dois boxplots do valor_venda lado a lado, um por produto e outro por
+# 8b) Dois boxplots do valor_venda lado a lado, um por produto e outro por
 #    canal, com sharey=True.
 #    Confira: mediana Paçoca 1.939,45 | Rolhas 2.190,00
 #             mediana E-commerce 2.019,00 | Loja Física 2.103,50
-# Seu código aqui
+fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+sns.boxplot(data=df, x="produto", y="valor_venda", hue="produto", palette="muted", legend=False, ax=axes[0])
+axes[0].set_title("Por produto")
+sns.boxplot(data=df, x="canal", y="valor_venda", hue="canal", palette="deep", legend=False, ax=axes[1])
+axes[1].set_title("Por canal")
+axes[0].set_ylabel("Valor da venda (R$)")
+fig.suptitle("Valor da venda: produto pesa mais que canal")
+mostrar_grafico("ex8b_boxplots.png")
 
 # Resposta: para que serve o sharey=True? O valor da venda muda mais entre
 #           produtos ou entre canais?
 
-# c) Pairplot das colunas valor_venda, comissao, margem_estimada com hue="canal".
+# 8c) Pairplot das colunas valor_venda, comissao, margem_estimada com hue="canal".
 #    Dica: sns.pairplot(df[["valor_venda", "comissao", "margem_estimada", "canal"]], hue="canal")
-# Seu código aqui
+g = sns.pairplot(df[["valor_venda", "comissao", "margem_estimada", "canal"]], hue="canal")
+mostrar_grafico("ex8c_pairplot_vendas.png")
 
 # Resposta: quantos painéis aparecem? Que achados da AED da semana passada
 #           aparecem neste único gráfico?
 
-# d) Pairplot da tabela metas com meta, realizado, atingimento_pct,
+# 8d) Pairplot da tabela metas com meta, realizado, atingimento_pct,
 #    hue="regional" e corner=True.
-# Seu código aqui
+g = sns.pairplot(metas[["meta", "realizado", "atingimento_pct", "regional"]],
+                 hue="regional", corner=True)
+mostrar_grafico("ex8d_pairplot_metas.png")
 
 # Resposta: onde aparecem os 39 zeros? Para que serve o corner=True?
-
+'''
 # =====================================================================
 # EXERCÍCIO 9 — Exportação
 # Pergunta: como entregar o gráfico pronto para o relatório?
 # =====================================================================
 
-# a) Crie a pasta figuras ao lado deste arquivo (exemplo resolvido).
+# 9a) Crie a pasta figuras ao lado deste arquivo (exemplo resolvido).
+
 pasta_figuras = Path(__file__).parent / "figuras"
 pasta_figuras.mkdir(exist_ok=True)
-
-# b) Faça o gráfico de faturamento por regional (exercício 2c) com
+'''
+# 9b) Faça o gráfico de faturamento por regional (exercício 2c) com
 #    fig, ax = plt.subplots(figsize=(10, 5)) e exporte em PNG (dpi=300) e em
 #    SVG, os dois com bbox_inches="tight". Depois mostre o tamanho dos arquivos.
 #    Dica: fig.savefig(pasta_figuras / "faturamento_por_regional.png", dpi=300, bbox_inches="tight")
 #          for arquivo in pasta_figuras.glob("faturamento_por_regional.*"):
 #              print(arquivo.name, arquivo.stat().st_size / 1024, "KB")
-# Seu código aqui
+total_reg = df.groupby("regional")["valor_venda"].sum().sort_values(ascending=False)
+fig, ax = plt.subplots(figsize=(10, 5))
+sns.barplot(x=total_reg.index, y=total_reg.values / 1000, color="#2a9d8f", ax=ax)
+ax.set_title("Joinville, Florianópolis e Blumenau fazem 95 % das vendas")
+ax.set_xlabel("")
+ax.set_ylabel("Faturamento (R$ mil)")
+ax.tick_params(axis="x", rotation=45)
+fig.savefig(pasta_figuras / "faturamento_por_regional.png", dpi=300, bbox_inches="tight")
+fig.savefig(pasta_figuras / "faturamento_por_regional.svg", bbox_inches="tight")
+plt.show()
+plt.close(fig)
+for arquivo in sorted(pasta_figuras.glob("faturamento_por_regional.*")):
+    print(f"{arquivo.name}: {arquivo.stat().st_size / 1024:,.0f} KB")
+
 
 # Resposta: abra os dois arquivos e dê zoom. Qual a diferença entre PNG e SVG?
 #           Quando usar cada um?
 
-# c) Teste: faça um gráfico qualquer, chame plt.show() e SÓ DEPOIS
+# 9c) Teste: faça um gráfico qualquer, chame plt.show() e SÓ DEPOIS
 #    plt.savefig("teste.png"). Abra o arquivo.
-# Seu código aqui
+total_reg = df.groupby("regional")["valor_venda"].sum().sort_values(ascending=False)
+fig, ax = plt.subplots(figsize=(10, 5))
+sns.barplot(x=total_reg.index, y=total_reg.values / 1000, color="#2a9d8f", ax=ax)
+ax.set_title("Joinville, Florianópolis e Blumenau fazem 95 % das vendas")
+ax.set_xlabel("")
+ax.set_ylabel("Faturamento (R$ mil)")
+ax.tick_params(axis="x", rotation=45)
+fig.savefig(pasta_figuras / "faturamento_por_regional.png", dpi=300, bbox_inches="tight")
+fig.savefig(pasta_figuras / "faturamento_por_regional.svg", bbox_inches="tight")
+plt.show()
+plt.close(fig)
 
 # Resposta: o que saiu no arquivo? Por quê? Qual a regra?
 
-# d) Exporte um gráfico de linha do faturamento mensal para CADA ano, com
+# 9d) Exporte um gráfico de linha do faturamento mensal para CADA ano, com
 #    nomes descritivos: faturamento_mensal_2022.png, faturamento_mensal_2023.png...
 #    Dica: for ano in sorted(mensal["ano"].unique()): ...
 #          no fim de cada volta: plt.close(fig)
 #    Confira: 5 arquivos novos na pasta figuras.
-# Seu código aqui
+for ano in sorted(mensal["ano"].unique()):
+    dados_ano = mensal[mensal["ano"] == ano]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    sns.lineplot(data=dados_ano, x="mes", y="faturamento", marker="o", ax=ax)
+    ax.set_title(f"Faturamento mensal — {ano}")
+    ax.set_xlabel("Mês")
+    ax.set_ylabel("Faturamento (R$)")
+    ax.set_xticks(range(1, 13))
+    fig.savefig(pasta_figuras / f"faturamento_mensal_{ano}.png", dpi=150, bbox_inches="tight")
+    plt.close(fig)
+print("Arquivos na pasta figuras:")
+for arquivo in sorted(pasta_figuras.iterdir()):
+    print("  ", arquivo.name)
 
 # Resposta: para que serve o plt.close(fig) dentro do laço?
-
+'''
 # =====================================================================
 # DESAFIO — Dashboard executivo da Zé Pequeno (slide 48)
 # =====================================================================
@@ -559,6 +728,5 @@ pasta_figuras.mkdir(exist_ok=True)
 # Por fim, escreva 3 frases para o dono da Zé Pequeno: o que o painel mostra
 # e o que ele deveria fazer. Não use termos técnicos sem explicar.
 # Seu código aqui
-'''
 
 conexao.close()
