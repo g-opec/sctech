@@ -28,7 +28,7 @@ Os dados foram extraídos do banco **FreeSQL** utilizando as seguintes tabelas d
 - **`HR.REGIONS`:** Regiões geográficas (`REGION_NAME`) associadas aos países.
 
 ### Arquitetura e Fluxo de Dados (`schema_fluxo.md`)
-A partir da inspeção estrutural (`query 00`) e do mapeamento de dependências (`schema_fluxo.md`), `EMPLOYEES` atua como tabela fato central para as análises salariais, organizacionais e geográficas:
+A partir da inspeção estrutural (`query_00`) e do mapeamento de dependências (`schema_fluxo.md`), `EMPLOYEES` atua como tabela fato central para as análises salariais, organizacionais e geográficas:
 
 ```mermaid
 flowchart LR
@@ -57,6 +57,8 @@ flowchart LR
     REGIONS -->|"REGION_ID"| COUNTRIES
     EMPLOYEES -->|"EMPLOYEE_ID"| JOB_HISTORY
 ```    
+### Construção do fluxo (pre_analise_bd.py)
+A contrução do fluxo foi feito via script py de uma forma em que ele possa ser utilizado em outros schemas do freesql para ter uma pré analise dos tipos de tabelas fato ou dimensão seguindo o fluxo de conexões entre as tabelas.
 ---
 
 ## 💻 4. Requisitos Técnicos
@@ -88,12 +90,19 @@ Para evitar caminhos fixos manuais e permitir execução local ou em nuvem, o `a
 
 ---
 
-## 💡 6. Principais Resultados e Insights
+## 💡 6. Principais Resultados e Insights com Visualizações
 Com base na execução do `analise.py` sobre `query_01.csv` e `query_02.csv` (**107 registros** cada, sem linhas duplicadas), destacam-se os seguintes resultados:
 
 1. **Estatísticas Salariais Gerais (`query_01.csv` e `query_02.csv`):** A base apresenta **107 colaboradores** com **média salarial de 6.461,83**, **mediana de 6.200,00**, **desvio padrão de 3.909,58**, **valor mínimo de 2.100,00** e **valor máximo de 24.000,00**. A distribuição tem assimetria à direita, concentrando a maioria dos salários nas faixas mais baixas.
+
+![Histograma de Distribuição de Salários](https://raw.githubusercontent.com/g-opec/sctech/refs/heads/master/ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_%5BT4%5D/graficos/histograma_salarios.png)
+
 2. **Análise de Outliers (Critério IQR):** Com $Q_1 = 3.100,00$, $Q_3 = 8.900,00$ e $\text{IQR} = 5.800,00$, a cerca superior é **17.600,00** (cerca inferior: **-5.600,00**). Identifica-se **1 outlier global** no conjunto (`24.000`, `EMPLOYEE_ID = 100`, `Executive`), puxando a média acima da mediana.
 3. **Valores Nulos e Integridade das Faixas Salariais:** O uso de `LEFT JOIN` preservou todos os 107 funcionários, incluindo o registro sem departamento e região (`EMPLOYEE_ID = 178`, salário `7.000`), resultando em **1 valor nulo** em `DEPARTMENT_NAME` na Query 1 e **1 nulo** em `DEPARTMENT_NAME`, `CITY`, `COUNTRY_NAME` e `REGION_NAME` (além de **2 nulos** em `STATE_PROVINCE`) na Query 2. Todos os 107 colaboradores permanecem dentro de seus limites `MIN_SALARY` e `MAX_SALARY`.
 4. **Comparação por Departamento (`query_01.csv`):** `Executive` registra a maior média (**19.333,33**) e mediana (**17.000,00**), seguido por `Accounting` (média **10.154,00**; mediana **10.154,00**). `Shipping` tem o maior quadro (**45 funcionários**, média **3.475,56** e mediana **3.100,00**), e `Purchasing` apresenta mediana de **2.850,00** (média **4.150,00**).
+
+![Boxplot de Salários por Departamento](https://raw.githubusercontent.com/g-opec/sctech/refs/heads/master/ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_%5BT4%5D/graficos/boxplot_departamento.png)
+
 5. **Comparação por Região (`query_02.csv`):** `Americas` reúne **70 funcionários** (68 nos EUA e 2 no Canadá), com média de **5.191,66** e mediana de **3.300,00** (salários de `2.100` a `24.000`). `Europe` reúne **36 funcionários** (35 no Reino Unido e 1 na Alemanha), com média de **8.916,67** e mediana de **8.900,00** (salários de `6.100` a `14.000`), além de **1 registro** sem região definida (`7.000`).
 
+![Boxplot de Salários por Região](https://raw.githubusercontent.com/g-opec/sctech/refs/heads/master/ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_%5BT4%5D/graficos/boxplot_regiao.png)
