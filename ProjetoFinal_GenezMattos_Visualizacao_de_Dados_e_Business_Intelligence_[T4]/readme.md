@@ -57,15 +57,17 @@ flowchart LR
     REGIONS -->|"REGION_ID"| COUNTRIES
     EMPLOYEES -->|"EMPLOYEE_ID"| JOB_HISTORY
 ```    
-### Construção do fluxo (pre_analise_bd.py)
+### Construção do Fluxo (pre_analise_bd.py)
 A contrução do fluxo foi feito via script py de uma forma em que ele possa ser utilizado em outros schemas do freesql para ter uma pré analise dos tipos de tabelas fato ou dimensão seguindo o fluxo de conexões entre as tabelas.
+
 ---
 
 ## 💻 4. Requisitos Técnicos
-- **Banco de Dados:** FreeSQL (esquema `HR`) e SQL (`SELECT`, `LEFT JOIN`, `WHERE`)
+- **Banco de Dados e Linguagem de Consulta:** FreeSQL (esquema `HR`) e SQL (`SELECT`, `LEFT JOIN`, `WHERE`)
 - **Linguagem:** Python 3.x
-- **Bibliotecas Principais:** `pandas`, `matplotlib`, `pathlib`, `urllib.error` (e `google.colab` quando executado no Colab)
-- **Versionamento:** Git e GitHub
+- **Bibliotecas Externas:** `pandas`, `matplotlib`, `requests` (e `google.colab` quando executado no Google Colab)
+- **Módulos da Biblioteca Padrão (Python):** `pathlib`, `urllib.error`, `typing`, `base64`, `json`, `zlib`
+- **Versionamento e Documentação:** Git, GitHub e Markdown
 
 ---
 
