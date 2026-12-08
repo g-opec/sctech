@@ -21,6 +21,7 @@ Espaço para scripts experimentais, exercícios rápidos, rascunhos e anotaçõe
 <details>
 <summary>📁 <b>Miniprojeto_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/</b> (Mini-Projeto Avaliativo - M1S07)</summary>
 
+
 Módulo prático avaliativo focado em Análise Exploratória de Dados (AED) aplicada ao varejo.
 - **data/nao_processado/**: Arquivos brutos (`varejo.csv`) utilizados na análise.
 - **script/**: Scripts em Python com a solução estruturada do mini-projeto.
@@ -38,4 +39,22 @@ Módulo prático avaliativo focado em Análise Exploratória de Dados (AED) apli
 - **VS Code / Google Colab** (Ambientes de desenvolvimento)
 
 ---
+
+<summary>📁 <b>ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/</b> (Projeto-Final Avaliativo - M1S13)</summary>
+
+
+👉 *Consulte o [README do Mini-Projeto](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/README.md) para mais detalhes.*
+</details>
+
+---
+
+## 🛠️ Tecnologias e Ferramentas Utilizadas
+- **Banco de Dados e Linguagem de Consulta:** FreeSQL (esquema `HR`) e SQL (`SELECT`, `LEFT JOIN`, `WHERE`)
+- **Linguagem:** Python 3.x
+- **Bibliotecas Externas:** `pandas`, `matplotlib`, `requests` (e `google.colab` quando executado no Google Colab)
+- **Módulos da Biblioteca Padrão (Python):** `pathlib`, `urllib.error`, `typing`, `base64`, `json`, `zlib`
+- **Versionamento e Documentação:** Git, GitHub e Markdown
+
+---
+
 *Desenvolvido por Genez José de Mattos Jr.*
