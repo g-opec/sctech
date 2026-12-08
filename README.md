@@ -1,6 +1,6 @@
 # 🚀 SENAI Lab 365 - Visualização de Dados e Business Intelligence [T4]
 
-Repositório oficial dedicado aos estudos, exercícios, aulas práticas e mini-projetos do curso de **Visualização de Dados e Business Intelligence** do SENAI Lab 365 (Turma 4).
+Repositório oficial dedicado aos estudos, exercícios, aulas práticas e projetos do curso de **Visualização de Dados e Business Intelligence** do SENAI Lab 365 (Turma 4).
 
 ---
 
