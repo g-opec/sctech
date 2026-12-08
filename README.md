@@ -33,7 +33,7 @@ Módulo prático avaliativo focado em Análise Exploratória de Dados (AED) apli
 <details>
 <summary>📁 <b>ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/</b> (Projeto-Final Avaliativo - M1S13)</summary>
 
-👉 *Consulte o [README do Mini-Projeto](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/README.md) para mais detalhes.*
+👉 *Consulte o [README do Projeto-Final](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/README.md) para mais detalhes.*
 </details>
 
 ---
