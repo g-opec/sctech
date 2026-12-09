@@ -9,13 +9,19 @@ GITHUB_RAW_BASE_URL = (
     "ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_%5BT4%5D/"
 )
 
+# Define o caminho base de forma compatível com scripts (.py) e notebooks (Colab)
+try:
+    BASE_DIR = Path(__file__).resolve().parent
+except NameError:
+    BASE_DIR = Path.cwd()
+
 
 def carregar_csv(
     nome_arquivo: str,
     base_url_raw: str | None = GITHUB_RAW_BASE_URL,
 ) -> pd.DataFrame:
     """Carrega CSV da pasta local, de uma URL raw opcional ou via upload no Colab."""
-    caminho_local = Path(__file__).resolve().parent / nome_arquivo
+    caminho_local = BASE_DIR / nome_arquivo
     if caminho_local.exists():
         print(f"[{nome_arquivo}] Carregado localmente: {caminho_local}")
         return pd.read_csv(caminho_local)
@@ -203,7 +209,7 @@ def plotar_boxplot(
     print(f"Gráfico salvo: {caminho_saida}")
 
 
-def verificar_faixas_hr(df_q1: pd.DataFrame) -> None:
+def verificar_faixas_hr(df_q1: pd.DataFrame) -> None: 
     """Regra específica deste projeto: confere se SALARY respeita MIN_SALARY e MAX_SALARY."""
     if {"SALARY", "MIN_SALARY", "MAX_SALARY"}.issubset(df_q1.columns):
         abaixo_min = int((df_q1["SALARY"] < df_q1["MIN_SALARY"]).sum())
@@ -214,7 +220,7 @@ def verificar_faixas_hr(df_q1: pd.DataFrame) -> None:
         )
 
 
-def main() -> None:
+def main() -> None: 
     df_q1 = carregar_csv("query_01.csv")
     df_q2 = carregar_csv("query_02.csv")
 
@@ -229,7 +235,7 @@ def main() -> None:
     if {"REGION_NAME", "COUNTRY_NAME", "SALARY"}.issubset(df_q2.columns):
         agrupar_metricas(df_q2, ["REGION_NAME", "COUNTRY_NAME"], "SALARY")
 
-    pasta_graficos = Path(__file__).resolve().parent / "graficos"
+    pasta_graficos = BASE_DIR / "graficos"
     pasta_graficos.mkdir(parents=True, exist_ok=True)
 
     if "SALARY" in df_q1.columns:

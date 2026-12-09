@@ -11,13 +11,19 @@ GITHUB_RAW_BASE_URL = (
     "ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_%5BT4%5D/"
 )
 
+# Define o caminho base de forma compatível com scripts (.py) e notebooks (Colab)
+try:
+    BASE_DIR = Path(__file__).resolve().parent
+except NameError:
+    BASE_DIR = Path.cwd()
+
 
 def carregar_csv(
     nome_arquivo: str,
     base_url_raw: str | None = GITHUB_RAW_BASE_URL,
 ) -> pd.DataFrame:
     """Carrega CSV da pasta local, de uma URL raw opcional ou via upload no Colab."""
-    caminho_local = Path(__file__).resolve().parent / nome_arquivo
+    caminho_local = BASE_DIR / nome_arquivo
     if caminho_local.exists():
         print(f"[{nome_arquivo}] Carregado localmente: {caminho_local}")
         return pd.read_csv(caminho_local)
@@ -176,7 +182,7 @@ def exportar_markdown(
     """Salva o diagrama dentro de um arquivo Markdown compatível com o GitHub."""
     caminho_saida = Path(arquivo_saida)
     if not caminho_saida.is_absolute():
-        caminho_saida = Path(__file__).resolve().parent / caminho_saida
+        caminho_saida = BASE_DIR / caminho_saida
 
     conteudo_md = (
         "# Arquitetura e Fluxo de Dados\n\n"
@@ -197,7 +203,7 @@ def exportar_imagem(
     """Renderiza o código Mermaid em imagem (png, jpeg, webp ou svg) via Mermaid.ink (formato pako)."""
     caminho_saida = Path(arquivo_saida)
     if not caminho_saida.is_absolute():
-        caminho_saida = Path(__file__).resolve().parent / caminho_saida
+        caminho_saida = BASE_DIR / caminho_saida
 
     # 1. Monta o JSON no formato esperado pelo Mermaid Live / Mermaid.ink
     estado = {
@@ -206,7 +212,7 @@ def exportar_imagem(
     }
     json_bytes = json.dumps(estado, separators=(",", ":")).encode("utf-8")
 
-    # 2. Comprime com zlib (compatível com pako) e codifica em Base64 URL-safe sem '='
+    # 2. Comprime com zlib (compatível com pako) e codifica em Base64 URL-safe sem "="
     comprimido = zlib.compress(json_bytes, level=9)
     b64 = base64.urlsafe_b64encode(comprimido).decode("ascii").rstrip("=")
     payload_pako = f"pako:{b64}"
