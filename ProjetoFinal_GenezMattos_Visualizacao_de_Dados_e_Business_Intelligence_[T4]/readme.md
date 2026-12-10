@@ -89,15 +89,15 @@ Pasta destinada ao armazenamento de imagens dos graficos gerados.
 Pasta destinada ao armazenamento dos arquivos sql utilzados no FreeSql.
 </details>
 
-<summary>🗎 <b>![pre_analise_bd.py](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/pre_analise_bd.py)</b> (Pré analise do banco)</summary>
+🗎 <b>![pre_analise_bd.py](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/pre_analise_bd.py)</b> (Pré analise do banco)
 
-<summary>🗎 <b>![analise.py](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/analise.py)</b> (Analise dos dados)</summary>
+🗎 <b>![analise.py](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/analise.py)</b> (Analise dos dados)
 
-<summary>* 🗎 [schema_fluxo.md](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/schema_fluxo.md) (arquivo gerado na pré analise para utilzação no readme)*</summary>
+* 🗎 [schema_fluxo.md](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/schema_fluxo.md) (arquivo gerado na pré analise para utilzação no readme)*
 
-<summary>* 🗎 [schema_fluxo.png](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/schema_fluxo.png) (arquivo imagem gerada na pré analise)*</summary>
+* 🗎 [schema_fluxo.png](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/schema_fluxo.png) (arquivo imagem gerada na pré analise)*
 
-<summary>🗎 *[readme](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/readme.md) (arquivo readme do projeto)*</summary>
+🗎 *[readme](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/readme.md) (arquivo readme do projeto)*
 
 ---
 
