@@ -75,29 +75,41 @@ A contrução do fluxo foi feito via script py de uma forma em que ele possa ser
 <summary>📁 <b>csv/</b> (arquivos csv extraidos do FreeSql)</summary>
 
 Pasta destinada ao armazenamento dos arquivos csv extraidos do FreeSql.
+
+🗎 *[query_00](./csv/query_00.csv) (arquivo query_00.csv do projeto)*
+🗎 *[query_01](./csv/query_01.csv) (arquivo query_01.csv do projeto)*
+🗎 *[query_02](./csv/query_02.csv) (arquivo query_02.csv do projeto)*
 </details>
 
 <details>
 <summary>📁 <b>graficos/</b> (Imagens dos graficos)</summary>
 
 Pasta destinada ao armazenamento de imagens dos graficos gerados.
+
+🗎 *[boxplot_departamento](./graficos/boxplot_departamento.png) (arquivo boxplot_departamento.png do projeto)*
+🗎 *[boxplot_regiao](./graficos/boxplot_regiao.png) (arquivo boxplot_regiao.png do projeto)*
+🗎 *[histograma_salarios](./graficos/histograma_salarios.png) (arquivo histograma_salarios.png do projeto)*
 </details>
 
 <details>
 <summary>📁 <b>sql/</b> (arquivos sql utilzados no FreeSql)</summary>
 
 Pasta destinada ao armazenamento dos arquivos sql utilzados no FreeSql.
+
+🗎 *[query_00](./sql/query_00.sql) (arquivo query_00.sql do projeto)*
+🗎 *[query_01](./sql/query_01.sql) (arquivo query_01.sql do projeto)*
+🗎 *[query_02](./sql/query_02.sql) (arquivo query_02.sql do projeto)*
 </details>
 
-🗎 <b>![pre_analise_bd.py](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/pre_analise_bd.py)</b> (Pré analise do banco)
+🗎 *[pre_analise_bd.py](./pre_analise_bd.py) (Pré analise do banco)*
 
-🗎 <b>![analise.py](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/analise.py)</b> (Analise dos dados)
+🗎 *[analise.py](./analise.py) (Analise dos dados)*
 
-* 🗎 [schema_fluxo.md](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/schema_fluxo.md) (arquivo gerado na pré analise para utilzação no readme)*
+🗎 *[schema_fluxo.md](./schema_fluxo.md) (arquivo gerado na pré analise para utilzação no readme)*
 
-* 🗎 [schema_fluxo.png](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/schema_fluxo.png) (arquivo imagem gerada na pré analise)*
+🗎 *[schema_fluxo.png](./schema_fluxo.png) (arquivo imagem gerada na pré analise)*
 
-🗎 *[readme](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/readme.md) (arquivo readme do projeto)*
+🗎 *[readme](./readme.md) (arquivo readme do projeto)*
 
 ---
 
