@@ -77,8 +77,12 @@ A contrução do fluxo foi feito via script py de uma forma em que ele possa ser
 Pasta destinada ao armazenamento dos arquivos csv extraidos do FreeSql.
 
 🗎 *[query_00](./csv/query_00.csv) (arquivo query_00.csv do projeto)*
+
 🗎 *[query_01](./csv/query_01.csv) (arquivo query_01.csv do projeto)*
+
 🗎 *[query_02](./csv/query_02.csv) (arquivo query_02.csv do projeto)*
+
+---
 </details>
 
 <details>
@@ -87,8 +91,12 @@ Pasta destinada ao armazenamento dos arquivos csv extraidos do FreeSql.
 Pasta destinada ao armazenamento de imagens dos graficos gerados.
 
 🗎 *[boxplot_departamento](./graficos/boxplot_departamento.png) (arquivo boxplot_departamento.png do projeto)*
+
 🗎 *[boxplot_regiao](./graficos/boxplot_regiao.png) (arquivo boxplot_regiao.png do projeto)*
+
 🗎 *[histograma_salarios](./graficos/histograma_salarios.png) (arquivo histograma_salarios.png do projeto)*
+
+---
 </details>
 
 <details>
@@ -97,8 +105,12 @@ Pasta destinada ao armazenamento de imagens dos graficos gerados.
 Pasta destinada ao armazenamento dos arquivos sql utilzados no FreeSql.
 
 🗎 *[query_00](./sql/query_00.sql) (arquivo query_00.sql do projeto)*
+
 🗎 *[query_01](./sql/query_01.sql) (arquivo query_01.sql do projeto)*
+
 🗎 *[query_02](./sql/query_02.sql) (arquivo query_02.sql do projeto)*
+
+---
 </details>
 
 🗎 *[pre_analise_bd.py](./pre_analise_bd.py) (Pré analise do banco)*
