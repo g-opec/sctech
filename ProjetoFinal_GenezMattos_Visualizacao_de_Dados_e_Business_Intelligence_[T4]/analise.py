@@ -6,7 +6,7 @@ import pandas as pd
 
 GITHUB_RAW_BASE_URL = (
     "https://raw.githubusercontent.com/g-opec/sctech/refs/heads/master/"
-    "ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_%5BT4%5D/"
+    "ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_%5BT4%5D/csv/"
 )
 
 # Define o caminho base de forma compatível com scripts (.py) e notebooks (Colab)
@@ -21,7 +21,7 @@ def carregar_csv(
     base_url_raw: str | None = GITHUB_RAW_BASE_URL,
 ) -> pd.DataFrame:
     """Carrega CSV da pasta local, de uma URL raw opcional ou via upload no Colab."""
-    caminho_local = BASE_DIR / nome_arquivo
+    caminho_local = BASE_DIR / "csv" / nome_arquivo
     if caminho_local.exists():
         print(f"[{nome_arquivo}] Carregado localmente: {caminho_local}")
         return pd.read_csv(caminho_local)
@@ -106,9 +106,9 @@ def diagnosticar_dataframe(
     nulos = df.isna().sum()
     duplicadas = int(df.duplicated().sum())
 
-    print(f"\n==========================================")
+    print(f"\n=========================================")
     print(f"EDA: {nome_base} | Shape: {df.shape} | Duplicadas: {duplicadas}")
-    print(f"==========================================")
+    print(f"=========================================")
     print(
         nulos[nulos > 0].to_string()
         if (nulos > 0).any()
@@ -209,7 +209,7 @@ def plotar_boxplot(
     print(f"Gráfico salvo: {caminho_saida}")
 
 
-def verificar_faixas_hr(df_q1: pd.DataFrame) -> None: 
+def verificar_faixas_hr(df_q1: pd.DataFrame) -> None:
     """Regra específica deste projeto: confere se SALARY respeita MIN_SALARY e MAX_SALARY."""
     if {"SALARY", "MIN_SALARY", "MAX_SALARY"}.issubset(df_q1.columns):
         abaixo_min = int((df_q1["SALARY"] < df_q1["MIN_SALARY"]).sum())
@@ -220,7 +220,7 @@ def verificar_faixas_hr(df_q1: pd.DataFrame) -> None:
         )
 
 
-def main() -> None: 
+def main() -> None:
     df_q1 = carregar_csv("query_01.csv")
     df_q2 = carregar_csv("query_02.csv")
 

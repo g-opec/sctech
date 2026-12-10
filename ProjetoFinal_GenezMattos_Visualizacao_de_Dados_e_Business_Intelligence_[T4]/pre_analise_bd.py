@@ -8,7 +8,7 @@ import requests
 
 GITHUB_RAW_BASE_URL = (
     "https://raw.githubusercontent.com/g-opec/sctech/refs/heads/master/"
-    "ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_%5BT4%5D/"
+    "ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_%5BT4%5D/csv/"
 )
 
 # Define o caminho base de forma compatível com scripts (.py) e notebooks (Colab)
@@ -23,7 +23,7 @@ def carregar_csv(
     base_url_raw: str | None = GITHUB_RAW_BASE_URL,
 ) -> pd.DataFrame:
     """Carrega CSV da pasta local, de uma URL raw opcional ou via upload no Colab."""
-    caminho_local = BASE_DIR / nome_arquivo
+    caminho_local = BASE_DIR / "csv" / nome_arquivo
     if caminho_local.exists():
         print(f"[{nome_arquivo}] Carregado localmente: {caminho_local}")
         return pd.read_csv(caminho_local)

@@ -69,6 +69,36 @@ A contrução do fluxo foi feito via script py de uma forma em que ele possa ser
 - **Módulos da Biblioteca Padrão (Python):** `pathlib`, `urllib.error`, `typing`, `base64`, `json`, `zlib`
 - **Versionamento e Documentação:** Git, GitHub e Markdown
 
+## 📂 Estrutura do Repositório
+
+<details>
+<summary>📁 <b>csv/</b> (arquivos csv extraidos do FreeSql)</summary>
+
+Pasta destinada ao armazenamento dos arquivos csv extraidos do FreeSql.
+</details>
+
+<details>
+<summary>📁 <b>graficos/</b> (Imagens dos graficos)</summary>
+
+Pasta destinada ao armazenamento de imagens dos graficos gerados.
+</details>
+
+<details>
+<summary>📁 <b>sql/</b> (arquivos sql utilzados no FreeSql)</summary>
+
+Pasta destinada ao armazenamento dos arquivos sql utilzados no FreeSql.
+</details>
+
+<summary>🗎 <b>[pre_analise_bd.py](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/pre_analise_bd.py)</b> (Pré analise do banco)</summary>
+
+<summary>🗎 <b>[analise.py](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/analise.py)</b> (Analise dos dados)</summary>
+
+<summary>🗎 <b>[schema_fluxo.md](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/schema_fluxo.md)</b> (arquivo gerado na pré analise para utilzação no readme)</summary>
+
+<summary>🗎 <b>[schema_fluxo.png](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/schema_fluxo.png)</b> (arquivo imagem gerada na pré analise)</summary>
+
+<summary>🗎 <b>[readme](./ProjetoFinal_GenezMattos_Visualizacao_de_Dados_e_Business_Intelligence_[T4]/readme.md)</b> (arquivo readme do projeto)</summary>
+
 ---
 
 ## 🚀 5. Como Executar o Projeto
